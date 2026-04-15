@@ -14,7 +14,14 @@ if "label" not in train_data.columns:
     raise ValueError("Dataset must contain a 'label' column for training.")
 
 # Preprocess the text data using TF-IDF Vectorizer
-vectorizer = TfidfVectorizer(max_features=500, stop_words='english')
+# Use unigrams + bigrams to capture short phrases like "kill you" and "love you"
+# Increase max_features moderately and keep stop words filtering disabled for sentiment-bearing tokens
+vectorizer = TfidfVectorizer(
+    ngram_range=(1, 2),
+    max_features=5000,
+    lowercase=True,
+    strip_accents='unicode'
+)
 X_train = vectorizer.fit_transform(train_data["Text"])
 X_val = vectorizer.transform(val_data["Text"])
 X_test = vectorizer.transform(test_data["Text"])
@@ -24,7 +31,8 @@ y_val = val_data["label"]
 y_test = test_data["label"]
 
 # Train an SVM model (linear kernel for text classification)
-model = SVC(kernel='linear', class_weight='balanced')
+# Enable probability estimates for optional confidence thresholds
+model = SVC(kernel='linear', class_weight='balanced', probability=True)
 model.fit(X_train, y_train)
 
 # Save the trained model & vectorizer

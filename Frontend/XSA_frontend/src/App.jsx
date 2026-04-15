@@ -8,10 +8,12 @@ const App = () => {
   const [results, setResults] = useState([]);
 
   return (
-    <div>
+    <div className="container">
       <Navbar />
-      <Upload onResult={setResults} />
-      <Result results={results} />
+      <div className="fade-in" style={{ display: 'grid', gap: 24 }}>
+        <Upload onResult={setResults} />
+        <Result results={results} />
+      </div>
     </div>
   );
 };

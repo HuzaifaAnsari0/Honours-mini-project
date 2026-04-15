@@ -218,9 +218,9 @@ from sklearn.metrics import accuracy_score, confusion_matrix, roc_curve, auc
 from gensim.models import Word2Vec
 
 # Load dataset
-train_data = pd.read_csv("train_data.csv")
-test_data = pd.read_csv("test_data.csv")
-val_data = pd.read_csv("val_data.csv")  # Integrated validation data
+train_data = pd.read_csv("../dataset/train_data.csv")
+test_data = pd.read_csv("../dataset/test_data.csv")
+val_data = pd.read_csv("../dataset/val_data.csv")  # Integrated validation data
 
 # Preprocess the text data
 train_data['Tokenized text'] = train_data['Tokenized text'].apply(ast.literal_eval)

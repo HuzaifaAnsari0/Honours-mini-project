@@ -91,9 +91,9 @@ import seaborn as sns
 # -----------------------------
 # 📚 Load the pre-split datasets
 # -----------------------------
-train_data = pd.read_csv("train_data.csv")
-val_data = pd.read_csv("val_data.csv")
-test_data = pd.read_csv("test_data.csv")
+train_data = pd.read_csv("../dataset/train_data.csv")
+val_data = pd.read_csv("../dataset/val_data.csv")
+test_data = pd.read_csv("../dataset/test_data.csv")
 
 # -------------------------------------
 # 📝 Preprocess the text data using TF-IDF
